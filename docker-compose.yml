@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # The Core Database
+  db:
+    image: postgres:15-alpine
+    container_name: esgd_db
+    restart: always
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=esgd_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Redis (for future Celery tasks)
+  redis:
+    image: redis:7-alpine
+    container_name: esgd_redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
